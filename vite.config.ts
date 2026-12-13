@@ -2,14 +2,24 @@ import { defineConfig } from 'vite';
 import preact from '@preact/preset-vite';
 import { viteStaticCopy } from 'vite-plugin-static-copy';
 import path from 'path';
+import { readFileSync } from 'fs';
+
+const pkg = JSON.parse(readFileSync(path.resolve(__dirname, 'package.json'), 'utf8'));
+
+// Nothing from node_modules gets copied into dist: an inlined dependency cannot be patched by the
+// consumer (1.3.4 shipped axios and preact/hooks inside index.mjs). CSS imports stay bundled.
+const externalPackages = Object.keys({ ...pkg.dependencies, ...pkg.peerDependencies });
+const isExternal = (id: string) =>
+  !id.endsWith('.css') && externalPackages.some((name) => id === name || id.startsWith(`${name}/`));
 
 export default defineConfig({
   plugins: [
     preact(),
     viteStaticCopy({
       targets: [
-        { src: 'src/assets/img', dest: 'static/img' }, // Updated path
-        { src: 'src/assets/css/*', dest: 'static/css' } // Copy contents of css folder
+        // stripBase keeps the published paths (consumers import dist/static/css/base.css)
+        { src: 'src/assets/img/*', dest: 'static/img/img', rename: { stripBase: true } },
+        { src: 'src/assets/css/*', dest: 'static/css', rename: { stripBase: true } }
       ]
     })
   ],
@@ -32,13 +42,7 @@ export default defineConfig({
       formats: ['es']
     },
     rollupOptions: {
-      external: [
-        'preact',
-        'preact/jsx-runtime',
-        '@mui/material',
-        '@emotion/react',
-        '@emotion/styled'
-      ],
+      external: isExternal,
       output: {
         entryFileNames: '[name].mjs'
       }

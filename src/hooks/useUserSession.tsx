@@ -2,7 +2,7 @@
 import { createContext, FunctionComponent } from 'preact';
 import type { ComponentChildren } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
-import axios, { AxiosError } from 'axios';
+import { httpGet } from '../helpers/httpGet';
 import { User } from '../interfaces/interface.user';
 import { appUrls, IEnvironment } from '../constants/appUrls';
 
@@ -10,7 +10,7 @@ export interface UseUserSessionReturn {
   user: User | null;
   logout: () => void;
   isLoading: boolean;
-  error: AxiosError | Error | null;
+  error: Error | null;
 }
 
 export interface UseUserSessionProps {
@@ -41,7 +41,7 @@ export interface UseUserSessionProps {
 export const useUserSession = ({ sessionEndpointUrl, urlLogout }: UseUserSessionProps = {}): UseUserSessionReturn => {
   const [user, setUser] = useState<User | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
-  const [error, setError] = useState<AxiosError | Error | null>(null);
+  const [error, setError] = useState<Error | null>(null);
   const [environment] = useState<IEnvironment>(
     import.meta.env.MODE === 'production' ? 'production' : 'development'
   );
@@ -55,8 +55,8 @@ export const useUserSession = ({ sessionEndpointUrl, urlLogout }: UseUserSession
       setIsLoading(false);
       return;
     }
-    axios.get<{ user: User }>(sessionEndpointUrl, { withCredentials: true })
-      .then(res => isMounted && setUser(res.data.user))
+    httpGet<{ user: User }>(sessionEndpointUrl, { credentials: 'include' })
+      .then(data => isMounted && setUser(data.user))
       .catch(err => isMounted && setError(err))
       .finally(() => isMounted && setIsLoading(false));
     return () => { isMounted = false; };

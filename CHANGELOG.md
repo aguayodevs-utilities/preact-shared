@@ -2,6 +2,34 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+Security release. Suggested version: 1.4.0. **Do not publish until the `CustomNavbar` regression below is fixed.**
+
+### Security
+
+- `axios` is no longer used; the three GET requests use the native `fetch`. The published 1.3.4 `dist` contains a copy of axios 1.9.0, so consumers cannot patch it with npm `overrides`: they need a new release.
+- Dependencies are no longer copied into `dist` (`preact/hooks`, `react-toastify`, `@mui/material/styles`, icons and others are now imports), so consumers can patch them.
+- `preact` floor raised to 10.27.0 (10.26.5 to 10.26.9 allow VNode JSON injection).
+- Lockfile regenerated (`npm ci` failed); Vite 8.4.2, `@preact/preset-vite` 2.10.6, `vite-plugin-static-copy` 4.1.1; unused `cross-env` removed.
+
+### Breaking changes for consumers
+
+- `preact` peer dependency is now `^10.27.0 || ^11.0.0`.
+- `axios` is no longer a peer dependency. Projects that import it themselves must keep it in their own `package.json`, at 1.22.0 or later.
+- `useUserSession().error` (and `SessionContext`) is now `Error | null`, not `AxiosError`. On a non-2xx answer it is an `Error` with a `status` number; `error.response`, `error.code` and `error.request` no longer exist.
+- The session, menu and breadcrumb-label endpoints must answer with JSON. A body that is not JSON is now an error instead of being passed through as a string.
+- Because dependencies are imported instead of inlined, the consumer's bundler must resolve them and alias `react` to `preact/compat` (`@preact/preset-vite` does this by default).
+
+Compared with the published 1.3.4, `main` also carried these changes that were never released:
+
+- **Regression:** `CustomNavbar` ignores `user`, `logout`, `isLoading` and `urlMenu`, which `CustomLayout` passes. The sidebar, user name, avatar and logout button disappear.
+- `CustomNavbar` used on its own with `urlUser` and a logged-in user throws, because `appTheme` is not imported.
+
+### Added
+
+- `npm test`, CI, Dependabot configuration and a weekly audit.
+
 ## [1.3.5] - 2025-06-17
 
 ### Added

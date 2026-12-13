@@ -1,7 +1,7 @@
 import { ISidebarContext, ISidebarContextProps, ISidebarMenu } from "interfaces/interface.sidebar";
 import { createContext } from "preact";
 import { useContext, useState, useEffect } from "preact/hooks";
-import axios from "axios";
+import { httpGet } from "../helpers/httpGet";
 export const SidebarContext = createContext<ISidebarContext>({
   menuList:[],
   showSidebar: false,
@@ -19,8 +19,7 @@ export const SidebarContextProvider = ({ children, urlMenu }: ISidebarContextPro
         const GetMenuList = async () => {
             try {
                 setLoading(true);
-                let result = await axios.get(urlMenu);
-                setMenuList(result.data);
+                setMenuList(await httpGet<ISidebarMenu[]>(urlMenu));
             } catch (error) {
                 console.error(error);
             } finally {

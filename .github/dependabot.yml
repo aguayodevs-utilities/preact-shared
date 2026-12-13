@@ -1,0 +1,26 @@
+# Security updates are not limited by the schedule or by open-pull-requests-limit: they are opened
+# as soon as an advisory applies, one per package, so they are not held back by the groups below.
+# They need "Dependabot alerts" and "Dependabot security updates" enabled in the repository settings.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      preact:
+        patterns: ['preact', '@preact/*']
+      mui:
+        patterns: ['@mui/*', '@emotion/*']
+      vite:
+        patterns: ['vite', 'vite-plugin-*']
+    ignore:
+      # MUI 9 is a breaking change for consumers: migrate on purpose, not through a bot.
+      - dependency-name: '@mui/*'
+        update-types: ['version-update:semver-major']
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

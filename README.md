@@ -14,13 +14,12 @@ npm install @aguayodevs-utilities/preact-shared
 
 Asegúrate de instalar las siguientes dependencias obligatorias en tu proyecto:
 
-- `preact` (>=10.26.5)
+- `preact` (^10.27.0 o ^11.0.0)
 - `@emotion/react` (>=11.14.0)
 - `@emotion/styled` (>=11.14.0)
 - `@fontsource/roboto` (>=5.2.5) (o cualquier otra fuente que tu tema MUI requiera)
 - `@mui/material` (>=7.0.2)
 - `@mui/icons-material` (>=7.0.2)
-- `axios` (>=1.8.4)
 - `react-toastify` (>=11.0.5)
 
 ## Uso
@@ -209,6 +208,7 @@ En `package.json` se incluyen los siguientes comandos:
 | `npm run build:dev`              | Construye en modo desarrollo |
 | `npm run build&install`          | Instala dependencias y construye |
 | `npm run build&install:dev`      | Instala y construye en modo desarrollo |
+| `npm test`                       | Pruebas (ejecutar después de `build`)      |
 | `npm run publish-preact-shared`  | Construye y publica el paquete             |
 ### CLI `create-theme`
 

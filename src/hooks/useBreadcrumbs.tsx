@@ -1,5 +1,5 @@
-import axios from 'axios';
 import { useState, useEffect, useCallback } from 'preact/hooks';
+import { httpGet } from '../helpers/httpGet';
 
 /**
  * @type Crumb
@@ -44,9 +44,9 @@ export function useBreadcrumbs(urlLabels?: string): [Crumb[], (href: string) => 
 
   useEffect(() => {
     if (urlLabels) {
-      axios.get<Record<string, string>>(urlLabels)
-        .then(response => {
-          setMergedLabels({ ...LABELS, ...response.data });
+      httpGet<Record<string, string>>(urlLabels)
+        .then(data => {
+          setMergedLabels({ ...LABELS, ...data });
         })
         .catch(error => {
           console.error("Error fetching breadcrumb labels:", error);

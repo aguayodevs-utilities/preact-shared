@@ -10,9 +10,14 @@
     "build:dev": "vite build",
     "build&install": "npm install && vite build && tsc -p tsconfig.cli.json",
     "build&install:dev": "npm install && vite build",
-    "publish-preact-shared": "npm run build && npm publish --access=public"
+    "publish-preact-shared": "npm run build && npm publish --access=public",
+    "test": "node --test"
   },
-  "keywords": ["aguayodevs", "react-shared", "frontforge"],
+  "keywords": [
+    "aguayodevs",
+    "react-shared",
+    "frontforge"
+  ],
   "author": "Miguel Aguayo",
   "license": "ISC",
   "description": "Paquete de componentes y utilerias para templates Preact con MUI",
@@ -22,21 +27,22 @@
     "@fontsource/roboto": "^5.2.5",
     "@mui/icons-material": "^7.0.2",
     "@mui/material": "^7.0.2",
-    "axios": "^1.8.4",
-    "preact": "^10.26.5"
+    "preact": "^10.27.0 || ^11.0.0"
   },
   "devDependencies": {
-    "@preact/preset-vite": "^2.10.1",
-    "@types/node": "^22.15.3",
+    "@preact/preset-vite": "^2.10.6",
+    "@types/node": "^24.0.0",
     "@types/react": "^19.1.2",
     "@types/react-dom": "^19.1.2",
     "typescript": "^5.8.3",
-    "cross-env": "^7.0.3",
-    "vite": "^6.3.4",
-    "vite-plugin-static-copy": "^2.3.1"
+    "vite": "^8.4.2",
+    "vite-plugin-static-copy": "^4.1.1"
   },
   "dependencies": {
-    "react-toastify": "^11.0.5",
-    "commander": "^11.0.0"
+    "commander": "^11.0.0",
+    "react-toastify": "^11.0.5"
+  },
+  "overrides": {
+    "css-what": "8.1.0"
   }
 }
