@@ -2,9 +2,9 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## [1.3.5] - 2026-12-13
 
-Security release. Suggested version: 1.4.0. **Do not publish until the `CustomNavbar` regression below is fixed.**
+Security release. It is a patch version that carries breaking changes (below): `^1.3.x` ranges receive it automatically.
 
 ### Security
 
@@ -21,21 +21,15 @@ Security release. Suggested version: 1.4.0. **Do not publish until the `CustomNa
 - The session, menu and breadcrumb-label endpoints must answer with JSON. A body that is not JSON is now an error instead of being passed through as a string.
 - Because dependencies are imported instead of inlined, the consumer's bundler must resolve them and alias `react` to `preact/compat` (`@preact/preset-vite` does this by default).
 
-Compared with the published 1.3.4, `main` also carried these changes that were never released:
+### Fixed
 
-- **Regression:** `CustomNavbar` ignores `user`, `logout`, `isLoading` and `urlMenu`, which `CustomLayout` passes. The sidebar, user name, avatar and logout button disappear.
-- `CustomNavbar` used on its own with `urlUser` and a logged-in user throws, because `appTheme` is not imported.
+- `CustomNavbar` shows the sidebar menu, user and logout button again, as in 1.3.4. A merge had dropped them from `main`, which was never published.
 
 ### Added
 
+- CLI command `create-theme` to generate themes from a base colors file.
+- `CustomThemeProvider`, `useCustomTheme` and `CustomThemeContext`.
 - `npm test`, CI, Dependabot configuration and a weekly audit.
-
-## [1.3.5] - 2025-06-17
-
-### Added
-
-- CLI command `create-theme` to generar temas desde un archivo de colores base.
-
 
 ## [1.3.4] - 2025-06-13
 
