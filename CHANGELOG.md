@@ -4,6 +4,22 @@ All notable changes to this project will be documented in this file.
 
 ## [1.3.5] - 2026-12-13
 
+> **PENDING: not published to npm yet** (the registry still serves the vulnerable 1.3.4). Publish from the PC, on an up-to-date `main`, with Node 24:
+>
+> ```bash
+> git checkout main
+> git pull
+> npm login
+> npm ci
+> npm run build
+> npm test
+> npm run publish-preact-shared
+> git tag v1.3.5
+> git push origin v1.3.5
+> ```
+>
+> Delete this note once 1.3.5 is on npm.
+
 Security release. It is a patch version that carries breaking changes (below): `^1.3.x` ranges receive it automatically.
 
 ### Security
